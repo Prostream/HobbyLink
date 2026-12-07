@@ -1,4 +1,4 @@
-import {HobbyModel, ME, INITIAL_CLOCK, GEAR, LEVELS, LEVEL_LABELS, assessFit} from './model.js';
+import {HobbyModel, ME, INITIAL_CLOCK, GEAR, LEVELS, LEVEL_LABELS, assessFit} from './model.js?v=phase4-20261207';
 const model=new HobbyModel();
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const categories=['Board games','Sports','Outdoors','Creative'];
