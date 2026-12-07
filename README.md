@@ -16,7 +16,28 @@ CS5340 — Human-Computer Interaction
 
 - [Project Phase 3 report](https://docs.google.com/document/d/1ZuVv3fBZP2RGWL79lujePwR0jw9oS7-_4tJ61bXDtZk/edit) — research findings, problem definition, prototype design, and development progress.
 - [Live interactive demo](https://prostream.github.io/HobbyLink/) — open in a browser; no login required. Uses sample data that resets on reload.
-- [Prototype source code](https://github.com/Prostream/HobbyLink/tree/codex/prototype-pages/docs) — the `docs/` folder on the `codex/prototype-pages` publishing branch.
+- [Prototype source code](https://github.com/Prostream/HobbyLink/tree/main/docs) — the `docs/` folder on `main`; GitHub Pages publishes this folder.
+
+## Phase 4 prototype and evaluation
+
+- [Heuristic evaluation and before/after screenshots](https://docs.google.com/document/d/1n7py-rU0uZ9KlgfU3iqrnlhi91GiAGYbAvF2m6ehBQI/edit) — five issues, severity, changes and verification notes.
+- [Screenshot evidence and reproduction steps](evidence/README.md) — original and revised screens, preserved in this repository.
+- [Live prototype](https://prostream.github.io/HobbyLink/) — no login needed; fictional sample data.
+
+The Phase 4 prototype fixes missing-information defaults, closed waitlist messages, cancelled roster labels and generic notifications. It also compares the participant's experience/equipment with explicit activity requirements. Results use green, amber or red plus an icon, a label and a reason. Unknown information is never treated as a match. Participants can edit their profile; hosts can set requirements when creating an activity.
+
+### Run the interactive prototype from scratch
+
+1. Install Git and Python 3, then clone: `git clone https://github.com/Prostream/HobbyLink.git`.
+2. Run `cd HobbyLink` and `git switch main`.
+3. Start a local server: `python -m http.server 8767 --bind 127.0.0.1 --directory docs` (on Windows, `py -3` can replace `python`).
+4. Open `http://127.0.0.1:8767/` in a modern browser. Stop the server with Ctrl+C.
+
+No npm install, API keys, environment file, database or account is needed. HTML, CSS and browser ES modules are served directly. Optional logic checks require Node.js 22 or later: `node tests/model.test.js` (or `npm test`). There are no package dependencies.
+
+To try matching: open the volleyball activity, select **Check requirements & my profile**, then **Edit my activity profile**. Set Sports experience and equipment answers. Save to see the result change. An unknown answer is amber; a missing requirement is red; all known requirements met is green. Use **Researcher tools** to simulate promotion, location updates and registration closure.
+
+This is a frontend prototype, not the completed full-stack system. State and profile answers are stored only in memory and reset on reload. Dates use a fixed demo clock starting November 26, 2026. Notifications are in-app simulations. There is no backend, authentication, external AI matching or real message delivery. `project/backend/` is still a placeholder. Functional checks do not replace the Phase 4 requirement to test with 2–3 real users.
 
 ## Project Description
 HobbyLink explores how people find and coordinate small group activities around shared interests. The team is studying the needs of both participants and organizers before deciding on a final product direction.
