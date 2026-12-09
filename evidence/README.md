@@ -24,3 +24,29 @@ Only explicit structured requirements are compared. Experience is compared withi
 - Browser error log was empty in the checked session. No independent second-evaluator review or real-user usability session has been conducted.
 
 The changes address the observed interface defects and implement the team's fit guidance suggestion. Whether they improve users' understanding must still be checked with 2–3 real target users.
+
+# Usability test fixes — December 8, 2026
+
+Four participants who are not team members used the live Phase 4 prototype described above. The “before” images were captured from commit `a60c1a0`, the build that was live when the fixes were made, and the “after” images from the fixed source, both served locally with `python -m http.server --directory docs` and driven through the same steps in a browser. They show the screens, not the test sessions; nothing here is participant data.
+
+| Finding | Before and after | Steps to reproduce |
+| --- | --- | --- |
+| F1: waitlist entry read as a place | [Side by side](usability/pairs/F1-waitlist-is-not-a-place.jpg) · [before](usability/before/F1-1-just-joined-the-waitlist.jpg), [after](usability/after/F1-1-just-joined-the-waitlist.jpg) · closed: [before](usability/before/F1-3-sign-ups-closed.jpg), [after](usability/after/F1-3-sign-ups-closed.jpg) · My activities: [before](usability/before/F1-2-my-activities-waitlisted.jpg), [after](usability/after/F1-2-my-activities-waitlisted.jpg) | Open the volleyball activity and join the waitlist. Then Researcher tools → Move clock past registration deadlines, and reopen the activity. |
+| F2: fit check steps and button label | [Side by side](usability/pairs/F2-fit-check-steps-and-button.jpg) · [before 1](usability/before/F2-1-after-pressing-fit-button.jpg), [before 2](usability/before/F2-2-questions-answered.jpg), [before 3](usability/before/F2-3-result-after-saving.jpg) · [after 1](usability/after/F2-2-questions-answered.jpg), [after 2](usability/after/F2-3-result-after-saving.jpg) | On the volleyball activity, press the fit button in the plan panel. Answer Sports: basic, shoes: yes, water: yes, sun protection: no. Save. |
+| F3: missing item and joining | [Side by side](usability/pairs/F3-missing-item-does-not-block-joining.jpg) · [before](usability/before/F3-fit-result-next-to-join-button.jpg), [after](usability/after/F3-fit-result-next-to-join-button.jpg) | Same answers as F2, then look at the plan panel above the join button. |
+| F4: activity location and meeting point | [Side by side](usability/pairs/F4-activity-location-vs-meeting-point.jpg) · notice: [before](usability/before/F4-1-update-notice.jpg), [after](usability/after/F4-1-update-notice.jpg) · panel: [before](usability/before/F4-2-plan-panel-after-change.jpg), [after](usability/after/F4-2-plan-panel-after-change.jpg) · update box: [before](usability/before/F4-3-update-box-on-activity-page.jpg), [after](usability/after/F4-3-update-box-on-activity-page.jpg) | After joining the waitlist: Researcher tools → Simulate a joined activity’s location change. Open the bell, then View latest details. |
+| F5: host cancellation feedback | [Side by side](usability/pairs/F5-host-cancellation-feedback.jpg) · dialog: [before](usability/before/F5-1-cancel-dialog.jpg), [after](usability/after/F5-1-cancel-dialog.jpg) · roster: [before](usability/before/F5-2-roster-after-cancelling.jpg), [after](usability/after/F5-2-roster-after-cancelling.jpg) | Hosting → Sunday sketch & stroll → Manage activity → Cancel activity, then confirm. |
+
+## What changed in the rules
+
+- Each activity has an activity location (`venue`) separate from its meeting point (`place`). The simulated change moves only the meeting point, and the notice says the activity location is unchanged.
+- Cancelling records who received the cancellation notice (everyone confirmed or waitlisted except the host) and when.
+- A fit result has one sentence that states what it means for joining. A missing item or lower experience never blocks joining.
+- Opened from an activity, the profile dialog asks only that activity's requirements and leaves other saved answers untouched.
+
+## Validation
+
+- 14 Node state tests pass (`npm test`): the 11 earlier tests plus missing-item advice, cancellation recipients and moving the activity location separately from the meeting point.
+- The three test tasks were replayed in a browser on both builds with an empty error log, and the changed pages have no sideways scrolling at 375 px width.
+- The fixes have not been re-tested with participants yet.
+

@@ -1,7 +1,7 @@
 # HobbyLink
 
 ## Team
-Team 7 — Project F26_7  
+Team 6 — Project F26_6  
 CS5340 — Human-Computer Interaction
 
 - Chunzhang Liu
@@ -35,9 +35,23 @@ The Phase 4 prototype fixes missing-information defaults, closed waitlist messag
 
 No npm install, API keys, environment file, database or account is needed. HTML, CSS and browser ES modules are served directly. Optional logic checks require Node.js 22 or later: `node tests/model.test.js` (or `npm test`). There are no package dependencies.
 
-To try matching: open the volleyball activity, select **Check requirements & my profile**, then **Edit my activity profile**. Set Sports experience and equipment answers. Save to see the result change. An unknown answer is amber; a missing requirement is red; all known requirements met is green. Use **Researcher tools** to simulate promotion, location updates and registration closure.
+To try matching: open the volleyball activity and select **Answer 4 quick questions to check your fit** (it reads **Change my answers** once you have answered). Set Sports experience and equipment answers, then choose **Save answers & see my fit**. Saving never signs you up; the result shows the join button as the next step. An unknown answer is amber; a missing requirement is red; all known requirements met is green. Use **Researcher tools** to simulate promotion, location updates and registration closure.
 
-This is a frontend prototype, not the completed full-stack system. State and profile answers are stored only in memory and reset on reload. Dates use a fixed demo clock starting November 26, 2026. Notifications are in-app simulations. There is no backend, authentication, external AI matching or real message delivery. `project/backend/` is still a placeholder. Functional checks do not replace the Phase 4 requirement to test with 2–3 real users.
+This is a frontend prototype, not the completed full-stack system. State and profile answers are stored only in memory and reset on reload. Dates use a fixed demo clock starting November 26, 2026. Notifications are in-app simulations. There is no backend, authentication, external AI matching or real message delivery. `project/backend/` is still a placeholder. Functional checks do not replace testing with real users; see the usability evaluation below.
+
+## Usability evaluation and fixes (December 8, 2026)
+
+The team ran a discount usability test of the live prototype with four participants who are not team members (three tasks plus a deadline question, SEQ after each task, SUS at the end). Five findings came out of it, and all five are fixed in `docs/`:
+
+| Finding | What participants did | What changed |
+| --- | --- | --- |
+| F1: a waitlist entry was read as a place | 2 of 4 treated or nearly treated the waitlist as a booking; 1 still expected to play after sign-ups closed | The status is worded as “Not confirmed” or “No place” in the banner, badge, side panel and My activities, with the deadline and what happens next |
+| F2: the fit check took extra steps and its button read like a sign-up | 2 of 4 expected something else from the fit buttons; Task 1 had the lowest ease rating | The fit button opens only the questions this activity needs, the button reads “Save answers & see my fit”, and the result offers the join button as the next step |
+| F3: “Requirement not met” did not say whether joining was still possible | 2 of 4 hesitated before joining | The result names the missing item and states that it does not stop you from joining |
+| F4: activity location and meeting point looked like one field | 2 of 4 needed a second look after the meeting point changed | Two labelled facts (activity location, meeting point), old and new values shown as “Was / Now”, and a note when the activity location has not changed |
+| F5: cancelling did not say who was told | 3 of 4 wanted to know whether the other attendee was notified | The confirmation lists who will be notified; the roster shows a “Cancelled for everyone” banner and a cancellation-notice column |
+
+Before and after screenshots, with the steps to reproduce them, are in [evidence/README.md](evidence/README.md#usability-test-fixes--december-8-2026). The cancellation notice is an in-app simulation like every other notification in this prototype; no real message is sent.
 
 ## Project Description
 HobbyLink explores how people find and coordinate small group activities around shared interests. The team is studying the needs of both participants and organizers before deciding on a final product direction.
