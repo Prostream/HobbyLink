@@ -1,6 +1,6 @@
 # Design files
 
-The interface was designed and iterated directly in HTML and CSS, so there is no separate design file in this folder.
+The interface was iterated directly in HTML and CSS. The design materials are listed here.
 
 - Design source: [`docs/styles.css`](../../docs/styles.css) and [`docs/index.html`](../../docs/index.html).
 - Before and after screenshots of every design change: [`evidence/README.md`](../../evidence/README.md).

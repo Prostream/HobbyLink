@@ -63,7 +63,7 @@ The video follows Jamie, a newcomer who wants to play volleyball on Saturday. St
 | 5 | Select the bell | **Your updates** lists **You have a place!** |
 | 6 | Close the dialog and select **My activities** | **Saturday, a little volleyball** is listed under **Confirmed — you have a place (1)** |
 
-**The reproduction succeeded if** the volleyball status goes from **Not confirmed · waitlist #1** (step 3) to **Confirmed** (steps 4 to 6) and the bell shows **You have a place!**. The screenshots above show steps 3, 4 and 6.
+**The reproduction succeeded if** the volleyball status goes from **Not confirmed · waitlist #1** (step 3) to **Confirmed** (steps 4 to 6) and the bell shows **You have a place!**. The screenshots above show steps 3, 4 and 6; [this one](screenshots/task-3-you-have-a-place.png) shows step 5.
 
 The video also shows these flows. Each one starts from a fresh page unless it says otherwise.
 
@@ -129,7 +129,7 @@ The evaluation materials are in the [`evaluation/`](evaluation/README.md) folder
 - [Phase 4 heuristic evaluation and before/after screenshots](https://docs.google.com/document/d/1n7py-rU0uZ9KlgfU3iqrnlhi91GiAGYbAvF2m6ehBQI/edit) — five issues, severity, changes and verification notes.
 - [Screenshot evidence and reproduction steps](evidence/README.md) — original and revised screens for every design change, preserved in this repository.
 
-The interface was designed and iterated directly in HTML and CSS, so the design source is [`docs/styles.css`](docs/styles.css) and [`docs/index.html`](docs/index.html). There is no separate Figma file.
+The interface was iterated directly in HTML and CSS, so the design source in this repository is [`docs/styles.css`](docs/styles.css) and [`docs/index.html`](docs/index.html).
 
 ### Phase 4 prototype and evaluation
 
@@ -156,7 +156,7 @@ The course asks that someone outside the team runs the project on a different co
 | --- | --- | --- | --- | --- |
 | `TODO — name and team` | `TODO` | `TODO` | `TODO` | `TODO` |
 
-Team pre-check on December 15, 2026 (this does not replace the outside check): a fresh clone on macOS 26.7.3 with Python 3.13.1 and Chrome 159, following only the steps above. Problem found and fixed: step 3 used `python`, which does not exist on a default macOS install; it now says `python3`.
+Team pre-check on December 15, 2026. This was done by a team member on a team computer, so it does **not** count as the outside check. A new copy of the repository was cloned on macOS 26.7.3 with Python 3.13.1 and Chrome 159, the server was started with the command in step 3, `npm test` printed 14 `PASS` lines, and a script replayed the video task and the four other flows and compared the text on screen with the tables above. Problem found and fixed: step 3 used `python`, which does not exist on a default macOS install; it now says `python3`.
 
 ## Credits and AI use
 
