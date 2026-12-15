@@ -1,43 +1,104 @@
 # HobbyLink
 
+HobbyLink is a web prototype for small, capacity-limited hobby activities such as a board game morning, a hike or a casual volleyball game. It is for two groups of people: **participants**, especially newcomers who come alone, and **hosts** who have a small, fixed number of places. In our six interviews these activities were arranged in group chats, where the details were vague, a "maybe" was not a real yes, and changes got lost. HobbyLink puts the plan, the sign-ups and every change in one place, so a newcomer can judge an activity, join it or its waitlist, and know where they stand without messaging the host, and a host can see who is really coming.
+
+- **Live prototype:** https://prostream.github.io/HobbyLink/ — no login needed; fictional sample data that resets on reload.
+- **Demo video:** `TODO — add the video link here after upload (YouTube unlisted or Google Drive)`
+- **Source code:** the [`docs/`](docs/) folder on `main`; GitHub Pages publishes this folder.
+- **Evaluation materials:** [`evaluation/`](evaluation/README.md) — tasks, questions and a summary of results.
+
 ## Team
 Team 6 — Project F26_6  
 CS5340 — Human-Computer Interaction
 
-- Chunzhang Liu
-- ZiyongLiu
-- Jia Song
-- Mengli Yu
+| Team member | Contribution |
+| --- | --- |
+| Chunzhang Liu | Designed the six user interviews, wrote the problem statement and put the reports together |
+| Mengli Yu | Designed the pages and the interaction flow; made the fixes that came from user feedback |
+| Ziyong Liu | Front-end code: the screens, the navigation and the forms |
+| Jia Song | Logic code: the data model and the registration rules |
 
-## Team Communication and Project Documents
+## Screenshots
 
-- [Microsoft Teams group chat](https://teams.cloud.microsoft/l/chat/19%3Ac2da5547f6f14932b5d11a576ad2eb50%40thread.v2/conversations?context=%7B%22contextType%22%3A%22chat%22%7D) — team communication and coordination.
-- [Project Phase 2 report](https://docs.google.com/document/d/1I1Tvr-16jYxPFGl-Qgn7ffSoedYUzIUIw7triUCJUvc/edit?usp=sharing) — interview questions, research progress, and phase submission materials.
+| Discover: browse and filter activities | Waitlist: "Not confirmed", position and deadline |
+| --- | --- |
+| ![Discover page with four activity cards](screenshots/discover.png) | ![Volleyball page after joining the waitlist](screenshots/task-1-waitlist-not-confirmed.png) |
+| **Promoted: "Confirmed" after an attendee leaves** | **My activities: the confirmed place** |
+| ![Volleyball page after promotion](screenshots/task-2-confirmed.png) | ![My activities with volleyball under Confirmed](screenshots/task-4-my-activities-confirmed.png) |
 
-- [Project Phase 3 report](https://docs.google.com/document/d/1ZuVv3fBZP2RGWL79lujePwR0jw9oS7-_4tJ61bXDtZk/edit) — research findings, problem definition, prototype design, and development progress.
-- [Live interactive demo](https://prostream.github.io/HobbyLink/) — open in a browser; no login required. Uses sample data that resets on reload.
-- [Prototype source code](https://github.com/Prostream/HobbyLink/tree/main/docs) — the `docs/` folder on `main`; GitHub Pages publishes this folder.
+More screens, including the before and after of every design change, are in [evidence/README.md](evidence/README.md).
 
-## Phase 4 prototype and evaluation
+## Required software
 
-- [Heuristic evaluation and before/after screenshots](https://docs.google.com/document/d/1n7py-rU0uZ9KlgfU3iqrnlhi91GiAGYbAvF2m6ehBQI/edit) — five issues, severity, changes and verification notes.
-- [Screenshot evidence and reproduction steps](evidence/README.md) — original and revised screens, preserved in this repository.
-- [Live prototype](https://prostream.github.io/HobbyLink/) — no login needed; fictional sample data.
+| Software | Version needed | Version we tested with | Needed for |
+| --- | --- | --- | --- |
+| Git | any recent version | 2.55.0 | Downloading the repository |
+| Python | 3.7 or later | 3.13.1 | The local web server (`http.server` is built in; nothing to install with pip) |
+| Web browser | a current Chrome, Edge, Firefox or Safari | Google Chrome 159 | Running the prototype |
+| Node.js (optional) | 22 or later | 26.9.0 | Only for the automated logic tests (`npm test`) |
 
-The Phase 4 prototype fixes missing-information defaults, closed waitlist messages, cancelled roster labels and generic notifications. It also compares the participant's experience/equipment with explicit activity requirements. Results use green, amber or red plus an icon, a label and a reason. Unknown information is never treated as a match. Participants can edit their profile; hosts can set requirements when creating an activity.
+Tested on macOS 26.7.3. The dependency file is [`package.json`](package.json). It lists **no packages**: the prototype uses no framework or library, so there is no `npm install` step. No API key, `.env` file, account, database, special hardware or paid service is needed.
 
 ### Run the interactive prototype from scratch
 
 1. Install Git and Python 3, then clone: `git clone https://github.com/Prostream/HobbyLink.git`.
 2. Run `cd HobbyLink` and `git switch main`.
-3. Start a local server: `python -m http.server 8767 --bind 127.0.0.1 --directory docs` (on Windows, `py -3` can replace `python`).
+3. Start a local server: `python3 -m http.server 8767 --bind 127.0.0.1 --directory docs` (on Windows, use `py -3` in place of `python3`).
 4. Open `http://127.0.0.1:8767/` in a modern browser. Stop the server with Ctrl+C.
 
-No npm install, API keys, environment file, database or account is needed. HTML, CSS and browser ES modules are served directly. Optional logic checks require Node.js 22 or later: `node tests/model.test.js` (or `npm test`). There are no package dependencies.
+No npm install, API keys, environment file, database or account is needed. HTML, CSS and browser ES modules are served directly. Optional logic checks require Node.js 22 or later: `node tests/model.test.js` (or `npm test`). The expected output is 14 lines that each start with `PASS`. There are no package dependencies.
+
+If you do not want to install anything, the same build runs at https://prostream.github.io/HobbyLink/.
+
+### The task shown in the video and its expected result
+
+The video follows Jamie, a newcomer who wants to play volleyball on Saturday. Start from a fresh page (reload once) and follow these steps. Button names are written exactly as they appear on screen.
+
+| Step | What to do | What you should see |
+| --- | --- | --- |
+| 1 | On **Discover**, set **Interest** to **Sports** and open **Saturday, a little volleyball** | The badge **Full · waitlist open** and, in *Your plan at a glance*, **4 of 4 places filled** |
+| 2 | Select **Answer 4 quick questions to check your fit**. Choose **Basic experience**, then **Yes, I can bring it** for Sports shoes and for Water, and **No, I cannot bring it** for Sun protection. Select **Save answers & see my fit** | **1 required item missing**. Experience, Sports shoes and Water say **Matches**; Sun protection says **Missing · you can still join**. You are not signed up yet |
+| 3 | In the same dialog, select **Join waitlist — no place yet** | A banner: **NOT CONFIRMED — You're #1 on the waitlist. You don't have a place yet.** with the deadline **Fri, Nov 27 at 6:00 PM**, and the badge **Not confirmed · waitlist #1** |
+| 4 | Select **Researcher tools** (bottom left), then **Simulate a volleyball attendee leaving** | The banner changes to **CONFIRMED — You're in. See you there!** and the bell (top right) shows **1** |
+| 5 | Select the bell | **Your updates** lists **You have a place!** |
+| 6 | Close the dialog and select **My activities** | **Saturday, a little volleyball** is listed under **Confirmed — you have a place (1)** |
+
+**The reproduction succeeded if** the volleyball status goes from **Not confirmed · waitlist #1** (step 3) to **Confirmed** (steps 4 to 6) and the bell shows **You have a place!**. The screenshots above show steps 3, 4 and 6.
+
+The video also shows these flows. Each one starts from a fresh page unless it says otherwise.
+
+| Flow | What to do | What you should see |
+| --- | --- | --- |
+| Meeting point change | After step 6: **Researcher tools** → **Simulate a joined activity's location change**, select the bell, then **View latest details** | A **Meeting point changed** update with **Was** Willow Park · Court 2 and **Now** West entrance · demo meeting point, plus **Not changed: the activity itself still takes place at Willow Park · Court 2.** The activity page shows the same change under **Latest update · check before you go** |
+| Host creates an activity, with a mistake | **Hosting** → **Create activity**. Fill in Activity name, Meeting point, Exact meeting instructions and Experience or difficulty. Set **Total capacity** to `1` and select **Create activity** | **Please check the highlighted fields. Your entries have been kept.** and, under Total capacity, **Choose a whole number of at least 2, including you.** The other fields keep their text. Change the capacity to `6` and submit again: the roster shows **1 / 6 confirmed, including you** |
+| Host cancels an activity | **Hosting** → **Sunday sketch & stroll** → **Manage activity** → **Cancel activity** → **Cancel for everyone** | The dialog lists **Leah Wilson** as the person who will get a notice. After confirming, the roster shows **CANCELLED FOR EVERYONE** and a **Cancellation notice** column |
+| A join fails once | **Researcher tools** → **Fail the next join once**, close the dialog, open **A seat at the game table** from Discover and select **Join activity** | **We could not save your request. Nothing changed. Please try again.** Select **Try again**: the banner changes to **You're in. See you there!** and there is no duplicate entry |
 
 To try matching: open the volleyball activity and select **Answer 4 quick questions to check your fit** (it reads **Change my answers** once you have answered). Set Sports experience and equipment answers, then choose **Save answers & see my fit**. Saving never signs you up; the result shows the join button as the next step. An unknown answer is amber; a missing requirement is red; all known requirements met is green. Use **Researcher tools** to simulate promotion, location updates and registration closure.
 
 This is a frontend prototype, not the completed full-stack system. State and profile answers are stored only in memory and reset on reload. Dates use a fixed demo clock starting November 26, 2026. Notifications are in-app simulations. There is no backend, authentication, external AI matching or real message delivery. `project/backend/` is still a placeholder. Functional checks do not replace testing with real users; see the usability evaluation below.
+
+## How it works
+
+HobbyLink is a front-end prototype with four source files and no framework. GitHub Pages serves the files in `docs/` directly, so there is no build step.
+
+| File | What it does |
+| --- | --- |
+| [`docs/index.html`](docs/index.html) | The page shell: sidebar, top bar, main area and one dialog |
+| [`docs/styles.css`](docs/styles.css) | The visual design, including the focus outline and the phone layout |
+| [`docs/model.js`](docs/model.js) | The sample data and all the rules: capacity, waitlist, deadline, promotion, updates, cancellation and the fit check |
+| [`docs/app.js`](docs/app.js) | Draws each screen from the model and handles every click |
+| [`tests/model.test.js`](tests/model.test.js) | 14 automated tests of the rules in `model.js` |
+
+Data moves in one direction: **click → model → render**.
+
+1. Every button has a `data-action` attribute. One click listener in `app.js` reads it ([`app.js` line 97](docs/app.js#L97)).
+2. For `join`, the listener calls `model.join(id)` ([`app.js` line 106](docs/app.js#L106)).
+3. `join` checks that registration is open and that you are not already signed up. If the activity is full it adds you to the waitlist; if not, you are confirmed ([`model.js` line 21](docs/model.js#L21)).
+4. When someone leaves before the deadline, `leave` moves the first person on the waitlist to confirmed and creates the notice "You have a place!" ([`model.js` line 22](docs/model.js#L22)).
+5. `app.js` calls `render()`, which redraws the screen from the model.
+
+**Sample data.** No data file is needed. The sample data is the `seed()` function in [`docs/model.js`](docs/model.js#L4): four activities, the demo user Jamie Davis and a demo clock that starts on Thu, Nov 26, 2026 at 12:00 PM. All names and places are fictional. Reloading the page restores this data.
 
 ## Usability evaluation and fixes (December 8, 2026)
 
@@ -53,10 +114,71 @@ The team ran a discount usability test of the live prototype with four participa
 
 Before and after screenshots, with the steps to reproduce them, are in [evidence/README.md](evidence/README.md#usability-test-fixes--december-8-2026). The cancellation notice is an in-app simulation like every other notification in this prototype; no real message is sent.
 
-## Project Description
+**Results in short.** Task 2 (find the new meeting point), Task 3 (cancel as host) and the deadline question met the success criteria we set before testing. Task 1 (judge the fit and join) did not: everyone joined the waitlist, but only one person did it within the time and error limits, and the average ease rating was 4.0 out of 7. The average SUS score was 79.4. The fixes above have not been re-tested with users yet.
+
+The evaluation materials are in the [`evaluation/`](evaluation/README.md) folder:
+
+- [Tasks and questions](evaluation/usability-test-tasks-and-questions.md) — the script, the three tasks as read out, the deadline question, SEQ and SUS.
+- [Summary of results](evaluation/usability-test-results.md) — success, time, errors and ratings per task, the five findings and what we changed.
+- [Heuristic evaluation (Phase 4)](https://docs.google.com/document/d/1n7py-rU0uZ9KlgfU3iqrnlhi91GiAGYbAvF2m6ehBQI/edit) — five issues found before the user test, with [screenshot evidence](evidence/README.md).
+
+## Design files and reports
+
+- [Project Phase 2 report](https://docs.google.com/document/d/1I1Tvr-16jYxPFGl-Qgn7ffSoedYUzIUIw7triUCJUvc/edit?usp=sharing) — interview questions, research progress, and phase submission materials.
+- [Project Phase 3 report](https://docs.google.com/document/d/1ZuVv3fBZP2RGWL79lujePwR0jw9oS7-_4tJ61bXDtZk/edit) — research findings, problem definition, the four candidate ideas, prototype design and the research behind each design decision.
+- [Phase 4 heuristic evaluation and before/after screenshots](https://docs.google.com/document/d/1n7py-rU0uZ9KlgfU3iqrnlhi91GiAGYbAvF2m6ehBQI/edit) — five issues, severity, changes and verification notes.
+- [Screenshot evidence and reproduction steps](evidence/README.md) — original and revised screens for every design change, preserved in this repository.
+
+The interface was designed and iterated directly in HTML and CSS, so the design source is [`docs/styles.css`](docs/styles.css) and [`docs/index.html`](docs/index.html). There is no separate Figma file.
+
+### Phase 4 prototype and evaluation
+
+The Phase 4 prototype fixes missing-information defaults, closed waitlist messages, cancelled roster labels and generic notifications. It also compares the participant's experience/equipment with explicit activity requirements. Results use green, amber or red plus an icon, a label and a reason. Unknown information is never treated as a match. Participants can edit their profile; hosts can set requirements when creating an activity.
+
+## Known problems
+
+- **Nothing is saved.** All data lives in the browser's memory. Reloading the page resets the activities, your sign-ups and your fit answers.
+- **One demo user.** There is no login. Jamie Davis acts as both participant and host, and other people's actions are simulated with **Researcher tools**.
+- **No back end or database.** The rules run in one browser, so the prototype cannot handle two people asking for the last place at the same time.
+- **Notifications are simulated.** Updates appear inside the app only; no email or message is sent.
+- **Fixed demo clock.** Dates show November 2026 whatever the real date is.
+- **Open it through the local server, not by double-clicking.** Opening `docs/index.html` straight from disk shows an empty page, because browsers block ES modules on `file://` addresses.
+- **`python` may not exist on macOS.** Use `python3` as written in step 3. If port 8767 is already in use, choose another number in both step 3 and step 4.
+- **Narrow windows change the layout.** When the page is narrower than 1150 px the **Demo clock** label in the top bar is hidden, and below 760 px the sidebar moves to the top of the page. Browser zoom counts: at 125% zoom the window must be at least 1440 px wide to show the demo clock. Use a wide window to follow the video.
+- **Evaluation limits.** We tested with four people. The five fixes have not been re-tested with users, and we have not run a screen-reader or colour-contrast audit.
+- **Early skeleton still in the repository.** `project/frontend/` is an earlier role-selection shell that is not connected to the prototype, and `project/backend/` is an empty placeholder. See [Project history](#project-history-early-records).
+
+## Reproducibility check
+
+The course asks that someone outside the team runs the project on a different computer using only this README.
+
+| Tester (outside the team) | Date | Computer and browser | Result | Problems found and what we fixed |
+| --- | --- | --- | --- | --- |
+| `TODO — name and team` | `TODO` | `TODO` | `TODO` | `TODO` |
+
+Team pre-check on December 15, 2026 (this does not replace the outside check): a fresh clone on macOS 26.7.3 with Python 3.13.1 and Chrome 159, following only the steps above. Problem found and fixed: step 3 used `python`, which does not exist on a default macOS install; it now says `python3`.
+
+## Credits and AI use
+
+- **Code.** The prototype code in `docs/` was generated with OpenAI Codex from the adapted course prompt (see the Phase 3 report). The team then directed two rounds of changes to it: the fixes from the Phase 4 heuristic evaluation and the five fixes from the usability test.
+- **AI in the evaluation.** The Phase 4 heuristic evaluation used the adapted course prompt that is quoted at the end of that report. After the usability test we gave Claude our anonymized notes and compared its themes with our own findings; the comparison is summarized in the [results](evaluation/usability-test-results.md#ai-comparison).
+- **AI in the documentation.** Claude helped organize this README and the evaluation materials from the team's own reports and data.
+- **Libraries and assets.** None. There is no framework, package, web font or external image; the illustrations are inline SVG drawn in the code.
+- **Data.** All activities, people and places are fictional sample data written for the prototype. No external dataset is used and no participant data is stored in this repository.
+- **Methods.** Nielsen's ten usability heuristics, the Single Ease Question (SEQ) and the System Usability Scale (SUS; Brooke, 1996).
+
+## Project history (early records)
+
+The sections below were written in the first weeks of the project. They describe the original plan and the `project/frontend/` skeleton, **not** the final prototype in `docs/`. They are kept as a record. To run the project, use [Run the interactive prototype from scratch](#run-the-interactive-prototype-from-scratch).
+
+### Team Communication
+
+- [Microsoft Teams group chat](https://teams.cloud.microsoft/l/chat/19%3Ac2da5547f6f14932b5d11a576ad2eb50%40thread.v2/conversations?context=%7B%22contextType%22%3A%22chat%22%7D) — team communication and coordination.
+
+### Project Description
 HobbyLink explores how people find and coordinate small group activities around shared interests. The team is studying the needs of both participants and organizers before deciding on a final product direction.
 
-## First Demo Flow
+### First Demo Flow
 The first small demo will show one complete path:
 
 1. An organizer creates an activity with a title, time, location, and capacity.
@@ -65,7 +187,7 @@ The first small demo will show one complete path:
 
 This is a working scope for the initial demo and may change as the team learns more.
 
-## Coding Responsibilities
+### Coding Responsibilities
 
 | Team member | Initial coding work |
 | --- | --- |
@@ -76,24 +198,23 @@ This is a working scope for the initial demo and may change as the team learns m
 
 The team will agree on the data fields and API responses before implementing the pages and endpoints separately.
 
-## Project Folders
+### Project Folders
 
 - `project/docs/` — agreed scope and implementation notes
 - `project/design/` — screen flows and interface drafts
 - `project/frontend/` — participant and organizer interfaces
 - `project/backend/` — activity and attendance logic
 
-## Run the frontend foundation locally
+### Run the frontend foundation locally
 
 Open [project/frontend/index.html](project/frontend/index.html) from your local checkout in a browser. The page runs directly from disk.
 
 The opening postcard asks **“What brings you here?”** Choose **“I’d like to join an activity”** to enter the participant workspace or **“I’d like to host an activity”** to enter the organizer workspace. Each workspace currently shows its heading. Refresh to stay in that workspace, or use the browser Back button to choose again.
 
-## Developer handoff
+### Developer handoff
 
 - **Jia and Mengli** can build inside the `#participant` and `#organizer` sections, respectively, in [index.html](project/frontend/index.html). [styles.css](project/frontend/styles.css) defines the shared layout and postcard design.
 - **ZiyongLiu’s frontend foundation** includes role selection and browser history in [navigation.js](project/frontend/navigation.js), plus the shared `HobbyLink.request(path, options)` JSON helper in [api.js](project/frontend/api.js).
 - **Next integration step** — once Chunzhang’s endpoints and the two activity views are ready, ZiyongLiu can connect them and verify the create → join → view roster flow.
 
 ![HobbyLink campsite illustration](project/frontend/camp.svg)
-

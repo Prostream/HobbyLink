@@ -1,1 +1,1 @@
-{"name":"hobbylink-prototype","private":true,"type":"module","scripts":{"test":"node tests/model.test.js"}}
+{"name":"hobbylink-prototype","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"test":"node tests/model.test.js"}}
