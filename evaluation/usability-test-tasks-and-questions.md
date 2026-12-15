@@ -13,11 +13,11 @@ Can a first-time user tell, without asking anyone, whether an activity suits the
 3. **Set-up line**, read before the first task: "In this demo you're a user called Jamie. Some events, like changes from other people, are simulated by us."
 4. **Three tasks and one deadline question**, in the order below. The moderator gave no hints, praise or corrections.
 5. **After each task:** one ease rating (SEQ, below).
-6. **At the end:** the ten-item SUS questionnaire (below), and a closing question about what the participant would change.
+6. **At the end:** the ten-item SUS questionnaire (below). Participants also named the one thing they would change.
 
 Each session had a moderator and a note-taker from the team (one member did both in the P1 session). We piloted the tasks once with a teammate before the first session.
 
-The moderator triggered the simulated events through the prototype's **Researcher tools** panel: the change of meeting point before Task 2 and the clock passing the registration deadline before the deadline question.
+The events that come from other people were simulated by the team with the prototype's **Researcher tools** panel, for example the change of meeting point before Task 2 and the registration deadline passing before the deadline question.
 
 ## Tasks, exactly as read out
 
@@ -49,9 +49,11 @@ For each task: success (1 = finished alone with the right answers, 0.5 = wrong a
 
 ## Questions
 
+SEQ and SUS are standard instruments. The wording below is the standard published wording.
+
 ### After each task: Single Ease Question (SEQ)
 
-"Overall, how difficult or easy was this task to complete?" (standard SEQ wording)
+"Overall, how difficult or easy was this task to complete?"
 Answered on a scale from 1 (very difficult) to 7 (very easy).
 
 ### At the end: System Usability Scale (SUS)

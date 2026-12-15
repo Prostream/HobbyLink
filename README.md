@@ -106,7 +106,7 @@ The team ran a discount usability test of the live prototype with four participa
 
 | Finding | What participants did | What changed |
 | --- | --- | --- |
-| F1: a waitlist entry was read as a place | 2 of 4 treated or nearly treated the waitlist as a booking; 1 still expected to play after sign-ups closed | The status is worded as “Not confirmed” or “No place” in the banner, badge, side panel and My activities, with the deadline and what happens next |
+| F1: a waitlist entry was read as a place | 3 of 4 took or nearly took a waitlist entry for a confirmed place; 1 still expected to play after sign-ups closed | The status is worded as “Not confirmed” or “No place” in the banner, badge, side panel and My activities, with the deadline and what happens next |
 | F2: the fit check took extra steps and its button read like a sign-up | 2 of 4 expected something else from the fit buttons; Task 1 had the lowest ease rating | The fit button opens only the questions this activity needs, the button reads “Save answers & see my fit”, and the result offers the join button as the next step |
 | F3: “Requirement not met” did not say whether joining was still possible | 2 of 4 hesitated before joining | The result names the missing item and states that it does not stop you from joining |
 | F4: activity location and meeting point looked like one field | 2 of 4 needed a second look after the meeting point changed | Two labelled facts (activity location, meeting point), old and new values shown as “Was / Now”, and a note when the activity location has not changed |

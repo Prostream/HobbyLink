@@ -65,16 +65,30 @@ All five fixes are in the live prototype (commit `d0fe470`). Changes 1 and 2 add
 
 ## AI comparison
 
-We removed names and gave Claude the raw session notes (not our themes) with the course prompt, then compared its themes with ours.
+We removed names and gave Claude the raw session notes (not our themes) with the assignment's prompt, then compared its themes with ours. P1's notes and the notes for P2 to P4 were given in separate runs.
 
-- **Found by both.** All five of our findings appear in the AI's themes, mostly under the same heuristic.
+| Run | AI theme | AI's count | Heuristic | AI severity |
+| --- | --- | --- | --- | --- |
+| P1 | Requirements show up only after the user acts | 1 of 1 | Visibility; error prevention | 3 |
+| P1 | Unclear what the waitlist means | 1 of 1 | Match with the real world | 2–3 |
+| P1 | Unclear what closing sign-ups means | 1 of 1 | Visibility | Not rated ("only a lead to check") |
+| P1 | Plan changes are easy to find (positive) | 1 of 1 | Visibility | 0 |
+| P1 | Host cancellation works (positive) | 1 of 1 | Recognition over recall | 0 |
+| P2–P4 | Cancelling doesn't say whether sign-ups were notified, or that the whole event is cancelled | 3 of 3 | Visibility | 3 |
+| P2–P4 | Activity location and meeting point are hard to tell apart | 3 of 3 | Match with the real world | 2 |
+| P2–P4 | Waitlist status can read like a confirmed booking | 2 of 3 | Visibility | 3 |
+| P2–P4 | "Requirement not met" is shown while "Join waitlist" stays available | 2 of 3 | Recover from errors | 2 |
+| P2–P4 | "Check requirements & my profile" needs a further "Edit" click | 1 of 3 | Flexibility and efficiency | 1 |
+| P2–P4 | Attendee names remain visible after cancellation | 1 of 3 | Visibility | 1 |
+
+- **Found by both.** All five of our findings appear in the AI's themes, mostly under the same heuristic (for F2, the AI chose flexibility and efficiency where we chose match with the real world).
 - **Missed or misjudged by the AI.** It rated the extra "Edit" click as cosmetic. It did not know our 3-minute target and saw P1 and P2 in separate runs, so it could not link that click to P1's trouble with the fit button. We merged both into F2 and rated it major.
 - **Invented or over-generalized by the AI.** In the P1 run it claimed that requirements show up only after the user acts; no note says that, and the page lists them up front. It also counted 3 of 3 for location versus meeting point, but P2's pause was about the old versus the new place.
-- **What it changed in our analysis.** It ranked the missing cancellation notice first, which made us look at F5 again and fix it now, although nobody failed Task 3. It also counted P2 under the waitlist theme, which we had missed, so F1 covers 3 of 4.
+- **What it changed in our analysis.** Its error-prevention tag on the fit check pushed us toward clearer labels up front. It ranked the missing cancellation notice first, which made us look at F5 again: three of four participants had raised that worry, so we fixed it now, although nobody failed Task 3. It also counted two of P2–P4 under the waitlist theme; we had missed P2, so F1 now covers 3 of 4.
 
 ## Limits of this evaluation
 
-- Four participants, all students recruited through the team's own contacts.
+- Four participants, all students.
 - The five fixes were checked with the automated tests and by replaying the tasks in a browser. They have **not** been re-tested with users.
 - One session (P1) had a single person as both moderator and note-taker, and its times are approximate.
 - We have not run a screen-reader or colour-contrast audit.
