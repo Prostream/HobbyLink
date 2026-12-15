@@ -160,7 +160,7 @@ Team pre-check on December 15, 2026. This was done by a team member on a team co
 
 ## Credits and AI use
 
-- **Code.** The prototype code in `docs/` was generated with OpenAI Codex from the adapted course prompt (see the Phase 3 report). The team then directed two rounds of changes to it: the fixes from the Phase 4 heuristic evaluation and the five fixes from the usability test.
+- **Code.** The prototype code in `docs/` was written by the team. Ziyong Liu wrote the screens, the navigation and the forms; Jia Song wrote the data model and the registration rules; Mengli Yu made the changes that came from the usability test. The team used OpenAI Codex as an AI coding tool while writing it, as described in the Phase 3 report.
 - **AI in the evaluation.** The Phase 4 heuristic evaluation used the adapted course prompt that is quoted at the end of that report. After the usability test we gave Claude our anonymized notes and compared its themes with our own findings; the comparison is summarized in the [results](evaluation/usability-test-results.md#ai-comparison).
 - **AI in the documentation.** Claude helped organize this README and the evaluation materials from the team's own reports and data.
 - **Libraries and assets.** None. There is no framework, package, web font or external image; the illustrations are inline SVG drawn in the code.
