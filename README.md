@@ -169,6 +169,7 @@ The Phase 4 prototype fixes missing-information defaults, closed waitlist messag
 - **One demo user.** There is no login. Jamie Davis acts as both participant and host, and other people's actions are simulated with **Researcher tools**.
 - **No database and no shared data.** Each page load gets its own copy of the sample data and there is one demo user, so the prototype does not show two real people asking for the last place at the same time.
 - **The hosted copy has no back end.** GitHub Pages serves static files only, so https://prostream.github.io/HobbyLink/ runs the rules in the browser. To see the back end at work, run `npm start` locally and watch the terminal.
+- **One expected error line without the back end.** The page first asks whether a back end is there. On GitHub Pages that request is answered with 405, which the browser console shows as an error, and Python's server prints a 501 line for `POST /api/sessions`. Both are normal: the page then runs the rules in the browser.
 - **Notifications are simulated.** Updates appear inside the app only; no email or message is sent.
 - **Fixed demo clock.** Dates show November 2026 whatever the real date is.
 - **Open it through the local server, not by double-clicking.** Opening `docs/index.html` straight from disk shows an empty page, because browsers block ES modules on `file://` addresses.

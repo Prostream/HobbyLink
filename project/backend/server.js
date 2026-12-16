@@ -10,6 +10,7 @@
 import http from 'node:http';
 import path from 'node:path';
 import {readFile} from 'node:fs/promises';
+import {realpathSync} from 'node:fs';
 import {randomUUID} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {HobbyModel, INITIAL_CLOCK} from '../../docs/model.js';
@@ -142,7 +143,8 @@ export function createApp({quiet = false} = {}) {
 }
 
 // Run only when started directly (npm start), not when the tests import this file.
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// (Compared without regard to letter case, because Windows may write the drive letter either way.)
+if (process.argv[1] && realpathSync(process.argv[1]).toLowerCase() === realpathSync(fileURLToPath(import.meta.url)).toLowerCase()) {
   const port = Number(process.env.PORT) || 8767;
   const server = createApp();
   server.on('error', error => {
