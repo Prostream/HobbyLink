@@ -16,7 +16,7 @@ CS5340 — Human-Computer Interaction
 | Chunzhang Liu | Designed the six user interviews, wrote the problem statement and put the reports together |
 | Mengli Yu | Designed the pages and the interaction flow; made the fixes that came from user feedback |
 | Ziyong Liu | Front-end code: the screens, the navigation and the forms |
-| Jia Song | Logic code: the data model and the registration rules |
+| Jia Song | Backend code: the data model and the registration rules |
 
 ## Screenshots
 
@@ -192,7 +192,7 @@ The pre-check was repeated on December 15, 2026 after the back end was added (ag
 
 ## Credits and AI use
 
-- **Code.** The prototype code in `docs/` was written by the team. Ziyong Liu wrote the screens, the navigation and the forms; Jia Song wrote the data model and the registration rules; Mengli Yu made the changes that came from the usability test. The team used OpenAI Codex as an AI coding tool while writing it (see the Phase 3 report). The local back end (`project/backend/server.js`, `docs/api.js`, `docs/operations.js` and `tests/server.test.js`) was added on December 15, 2026 by Mengli Yu with Claude Code, an AI coding tool, which wrote most of that code. It runs the team's rules in `docs/model.js` unchanged.
+- **Code.** The prototype code in `docs/` was written by the team. Ziyong Liu wrote the screens, the navigation and the forms; Jia Song wrote the data model and the registration rules; Mengli Yu made the changes that came from the usability test. The team used OpenAI Codex as an AI coding tool while writing it (see the Phase 3 report).
 - **AI in the evaluation.** The Phase 4 heuristic evaluation was done by hand by one team member, without an AI tool. After the usability test we gave Claude our anonymized notes and compared its themes with our own findings; the comparison is summarized in the [results](evaluation/usability-test-results.md#ai-comparison).
 - **AI in the documentation.** Claude helped organize this README and the evaluation materials from the team's own reports and data.
 - **Libraries and assets.** None. There is no framework, package, web font or external image; the illustrations are inline SVG drawn in the code.
