@@ -3,7 +3,7 @@
 HobbyLink is a web prototype for small, capacity-limited hobby activities such as a board game morning, a hike or a casual volleyball game. It is for two groups of people: **participants**, especially newcomers who come alone, and **hosts** who have a small, fixed number of places. In our six interviews these activities were arranged in group chats, where the details were vague, a "maybe" was not a real yes, and changes got lost. HobbyLink puts the plan, the sign-ups and every change in one place, so a newcomer can judge an activity, join it or its waitlist, and know where they stand without messaging the host, and a host can see who is really coming.
 
 - **Live prototype:** https://prostream.github.io/HobbyLink/ — no login needed; fictional sample data that resets on reload. This hosted copy is the front end only; to run it with the back end, follow the steps below.
-- **Demo video:** `TODO — add the video link here after upload (YouTube unlisted or Google Drive)`
+- **Demo video:** [HobbyLink-Final-Demo.mp4 on Google Drive](https://drive.google.com/drive/folders/1imYMOvHyTM8gigZ9ET4s8TY5knMQ8w5G?usp=sharing)
 - **Source code:** the front end is in [`docs/`](docs/) and the back end in [`project/backend/`](project/backend/), both on `main`. GitHub Pages publishes `docs/`.
 - **Evaluation materials:** [`evaluation/`](evaluation/README.md) — tasks, questions and a summary of results.
 
