@@ -184,7 +184,7 @@ The course asks that someone outside the team runs the project on a different co
 
 | Tester (outside the team) | Date | Computer and browser | Result | Problems found and what we fixed |
 | --- | --- | --- | --- | --- |
-| `TODO — name and team` | `TODO` | `TODO` | `TODO` | `TODO` |
+| Chanyuan Liu, Team 3 | December 16, 2026 | Mac, Google Chrome | Succeeded: the volleyball status changed to **Confirmed**, as described above | None found |
 
 Team pre-check on December 15, 2026. This was done by a team member on a team computer, so it does **not** count as the outside check. A new copy of the repository was cloned on macOS 26.7.3 with Python 3.13.1 and Chrome 159, the server was started with the command in step 3, `npm test` printed 14 `PASS` lines, and a script replayed the video task and the four other flows and compared the text on screen with the tables above. Problem found and fixed: step 3 used `python`, which does not exist on a default macOS install; it now says `python3`.
 
